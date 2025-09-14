@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Background Color</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.6s ease;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #fff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    button {
+      padding: 14px 35px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white;
+      transition: transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    #colorCode {
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.5);
+      letter-spacing: 2px;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #colorCode:hover {
+      background: rgba(0,0,0,0.7);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px 20px;
+        width: 90%;
+        gap: 15px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      button {
+        padding: 12px 20px;
+        font-size: 16px;
+        width: 100%;
+      }
+
+      #colorCode {
+        font-size: 18px;
+        padding: 10px 15px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Random Color Generator 🎨</h1>
+    <button onclick="changeBackgroundColor()">Change Color</button>
+    <div id="colorCode">#FFFFFF</div>
+  </div>
+
+  <script>
+    function getRandomColor() {
+      let letters = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    function changeBackgroundColor() {
+      let color = getRandomColor();
+      document.body.style.backgroundColor = color;
+      document.getElementById("colorCode").textContent = color;
+    }
+  </script>
+</body>
+</html>
